@@ -133,6 +133,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 .imgopts img{width:100%;height:120px;object-fit:contain}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .two .btn{min-height:56px;font-size:16px}
+.card .two{position:sticky;bottom:0;background:var(--soft);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-bottom:-16px;z-index:5}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .dish{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:14px;text-align:left;display:grid;gap:8px;align-content:start}
 .dish h3{margin:0;font-size:19px;line-height:1.2}
@@ -157,6 +158,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 @media(max-width:700px){
  .tabs{position:fixed;left:0;right:0;bottom:0;border-radius:0;background:var(--olive);padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:10;justify-content:space-around}
  .tabs button{flex:1;min-height:46px;font-size:15px}
+ .card .two{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:10px}
  .top h1{font-size:20px}
  .lhead{grid-template-columns:96px minmax(0,1fr);gap:14px}.ring{width:96px;height:96px}
  .lhead h2{font-size:21px}
