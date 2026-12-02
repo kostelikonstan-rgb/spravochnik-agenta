@@ -75,8 +75,8 @@ mark{background:var(--tomsoft);color:inherit;border-radius:3px}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
 .pn .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
-.hero{background:#fff;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;height:min(42vh,320px);margin:0 0 14px}
-.hero img{max-height:100%;object-fit:contain}
+.hero{background:#fff;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;height:min(42vh,320px);margin:0 0 14px;overflow:hidden;padding:8px}
+.hero img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .pn h2{font-size:24px;line-height:1.15;margin:0 0 8px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .tag{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:14px}
@@ -125,7 +125,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 .ans{margin-top:12px;text-align:left;background:var(--bg);border-radius:14px;padding:14px}
 .ans h3{font-size:19px;margin:0 0 8px;line-height:1.2}
 .opts{display:grid;gap:8px;margin-top:14px}
-.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;min-height:52px;font-weight:500}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;min-height:52px;font-weight:500;overflow-wrap:anywhere;min-width:0}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .opt.bad{border-color:var(--tom);background:var(--tomsoft)}
 .imgopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
@@ -196,8 +196,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
    <div><h2 id="lt">Выучено 0 из 0</h2><p id="ls">Товар считается выученным, когда вы узнали его 3 раза подряд с перерывами.</p></div>
   </div>
   <div class="modes">
-   <button class="mode hot" id="m-cards"><b>Карточки</b><span id="m-cards-s">Фото → вспомнить название, фасовку и раздел</span></button>
-   <button class="mode" id="m-quiz"><b>Тест</b><span>10 вопросов с вариантами: по фото и по разделу</span></button>
+   <button class="mode hot" id="m-cards"><b>Карточки</b><span id="m-cards-s">Фото → вспомнить название и фасовку</span></button>
+   <button class="mode" id="m-quiz"><b>Тест</b><span>10 вопросов: по фото выбрать, что это за товар</span></button>
    <button class="mode" id="m-err"><b>Работа над ошибками</b><span id="m-err-s">Товары, которые вы путаете</span></button>
   </div>
   <div class="pick">
@@ -414,21 +414,14 @@ function others(p,n,f){
  return out;
 }
 function makeQ(p){
- const types=[];
- if(p.image)types.push('photo','photo','pick');
- types.push('where');
- const t=types[Math.floor(Math.random()*types.length)];
- if(t==='photo')return{t,html:`<div class="hero">${img(p)}</div><p class="q">Что это за товар?</p>`,opts:shuffle([p,...others(p,3,()=>1)]).map(x=>({v:x.name,ok:x===p}))};
- if(t==='pick'){const o=others(p,3,x=>x.image);if(o.length<3)return makeQ(Object.assign({},p,{image:''}));return{t,html:`<p class="q">${esc(p.name)}</p><p class="hint">Какое фото этого товара?</p>`,img:true,opts:shuffle([p,...o]).map(x=>({v:x.image,ok:x===p}))}}
- const right=where(p),cand=shuffle([...new Set(P.map(where))].filter(w=>w!==right));
- const same=cand.filter(w=>w.startsWith(p.cat)),rest=cand.filter(w=>!w.startsWith(p.cat));
- return{t,html:`${p.image?`<div class="hero">${img(p)}</div>`:''}<p class="q">${esc(p.name)}</p><p class="hint">В каком разделе?</p>`,opts:shuffle([right,...[...same,...rest].slice(0,3)]).map(v=>({v,ok:v===right}))};
+ // Только один тип вопроса: фото -> что это за товар
+ return{t:'photo',html:`<div class="hero">${p.image?img(p):''}</div><p class="q">Что это за товар?</p>`,opts:shuffle([p,...others(p,3,()=>1)]).map(x=>({v:x.name,ok:x===p}))};
 }
 function step(){
  if(S.i>=S.items.length)return finish();
  const p=S.items[S.i];
  if(S.kind==='cards'){
-  $('#lplay').innerHTML=head()+`<div class="card"><div class="hero">${p.image?img(p):`<p class="q">${esc(p.name)}</p>`}</div>${S.shown?answer(p)+`<div class="two"><button class="btn p" id="no">Не вспомнил</button><button class="btn g" id="yes">Вспомнил</button></div>`:`<p class="q">${p.image?'Что это?':'Фасовка и раздел?'}</p><p class="hint">Назовите про себя название и фасовку</p><div class="two" style="grid-template-columns:1fr"><button class="btn g" id="show">Показать ответ</button></div>`}</div>`;
+  $('#lplay').innerHTML=head()+`<div class="card"><div class="hero">${p.image?img(p):`<p class="q">${esc(p.name)}</p>`}</div>${S.shown?answer(p)+`<div class="two"><button class="btn p" id="no">Не вспомнил</button><button class="btn g" id="yes">Вспомнил</button></div>`:`<p class="q">Что это?</p><p class="hint">Назовите про себя название и фасовку</p><div class="two" style="grid-template-columns:1fr"><button class="btn g" id="show">Показать ответ</button></div>`}</div>`;
   if(S.shown){$('#no').onclick=()=>next(p,false);$('#yes').onclick=()=>next(p,true)}else $('#show').onclick=()=>{S.shown=true;step()};
  }else{
   const Q=S.q&&S.q.p===p?S.q:(S.q=Object.assign(makeQ(p),{p,done:-1}));
