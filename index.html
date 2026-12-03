@@ -40,8 +40,8 @@ img{max-width:100%;display:block}
 .lang{flex:none;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:10px;padding:6px 10px;font:700 14px Rubik,sans-serif;min-height:40px;min-width:46px}
 .search{max-width:1100px;margin:10px auto 0;position:relative}
 .search input{width:100%;font-size:16px;border:0;border-radius:12px;padding:12px 44px 12px 14px;background:#fff;color:#1b1f14}
-.search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:#646a58;font-size:22px;display:none}
-.search.has button{display:block}
+.search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:#646a58;padding:0;display:none;place-items:center}
+.search.has button{display:grid}
 main{max-width:1100px;margin:auto;padding:0 16px 96px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none;position:sticky;top:var(--toph,120px);background:var(--bg);z-index:4}
 .chips::-webkit-scrollbar{display:none}
@@ -75,7 +75,7 @@ mark{background:var(--tomsoft);color:inherit;border-radius:3px}
 .sheet.open{display:block}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
-.pn .x{position:sticky;top:0;z-index:3;display:block;margin:0 0 -44px auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.pn .x{position:sticky;top:0;z-index:3;display:grid;place-items:center;padding:0;margin:0 0 -44px auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .hero{background:#fff;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;height:min(42vh,320px);margin:0 0 14px;overflow:hidden;padding:8px}
 .hero img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .pn h2{font-size:24px;line-height:1.15;margin:0 0 8px}
@@ -163,9 +163,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 body.picking .tabs{display:none}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .prow .row{border-bottom:0}
-.add{width:48px;height:48px;border-radius:50%;border:2px solid var(--olive2);background:var(--bg);color:var(--olive2);font-size:24px;font-weight:600;line-height:1;flex:none}
+.add{display:grid;place-items:center;padding:0;width:48px;height:48px;border-radius:50%;border:2px solid var(--olive2);background:var(--bg);color:var(--olive2);font-size:24px;font-weight:600;line-height:1;flex:none}
 .add[aria-pressed=true]{background:var(--olive2);color:#fff}
-.add.rm{border-color:var(--line);color:var(--mute);font-size:20px}
+.add.rm{border-color:var(--line);color:var(--mute)}
+.add svg,.x svg,.search button svg{display:block}
 .cnew{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:16px 0}
 .cnew input{font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink)}
 .client{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:12px 0;min-height:64px}
@@ -199,7 +200,7 @@ body.picking .tabs{display:none}
   </nav>
  </div>
  <div class="pickbar" id="pickbar" hidden><span>Подбор для <b id="pkname"></b><br>Выбрано: <b id="pkn">0</b></span><button id="pkdone">Готово</button></div>
- <div class="search" id="sbox"><input id="q" type="search" placeholder="Название, код или часть слова" autocomplete="off" aria-label="Поиск"><button id="qx" aria-label="Очистить">×</button></div>
+ <div class="search" id="sbox"><input id="q" type="search" placeholder="Название, код или часть слова" autocomplete="off" aria-label="Поиск"><button id="qx" aria-label="Очистить"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </header>
 
 <main id="v-catalog">
@@ -359,6 +360,8 @@ function merge(remote){
 
 /* ---------- data ---------- */
 const keyOf=p=>p.code||p.url;
+// Значки рисуются SVG: символы ×, +, ✓ в шрифте iPhone стоят ниже центра кружка
+const IX='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',IPL='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',ICK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const it=p=>prog.items[keyOf(p)]||{b:0,d:0,r:0,w:0,t:0};
 const learned=p=>it(p).b>=3;
 const IMG={},PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',NPACK=8;let imgDirect=false;
@@ -413,7 +416,7 @@ function openP(p){
  openNow={t:'p',x:p};const k=keyOf(p),i=it(p);
  const sib=P.filter(x=>x!==p&&x.cat===p.cat&&x.sub===p.sub).slice(0,14);
  const desc=(p.desc||'').split('\n').filter(Boolean);
- $('#pn').innerHTML=`<button class="x" id="cl" aria-label="Закрыть">×</button>
+ $('#pn').innerHTML=`<button class="x" id="cl" aria-label="Закрыть">${IX}</button>
  ${backTo?`<button class="back" id="bk">← ${esc(backTo.n)}</button>`:''}
  <div class="hero">${p.image?img(p):'<span class="hint">нет фото</span>'}</div>
  <h2>${esc(p.name)}</h2>
@@ -464,7 +467,7 @@ function packRows(items){
 }
 function openDish(d){
  backTo=null;openNow={t:'d',x:d};
- $('#pn').innerHTML=`<button class="x" id="cl" aria-label="Закрыть">×</button>
+ $('#pn').innerHTML=`<button class="x" id="cl" aria-label="Закрыть">${IX}</button>
  <p class="g" style="color:var(--olive2);font-weight:600;margin:0 0 4px">${esc(d.g)}</p><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p>
  <p class="hint">Из каталога подходит ${d.all.length} позиций. Нажмите на товар, чтобы открыть карточку.</p>
  ${d.i.map(ing=>`<section class="ing"><h3><button class="tog" aria-expanded="true"><span class="ar">▾</span><span>${esc(ing.n)}</span>${ing.ready?'<span class="badge">готовое решение</span>':''}<span class="cn">${ing.items.length}</span></button></h3><div class="ib">${ing.note?`<p class="note">${esc(ing.note)}</p>`:''}${ing.items.length?packRows(ing.items):'<p class="note">В каталоге сейчас нет.</p>'}</div></section>`).join('')}`;
@@ -569,12 +572,12 @@ const selOf=()=>(cget(pick)||{items:{}}).items;
 const cItems=c=>P.filter(p=>c.items[keyOf(p)]);
 const fmtD=t=>t?new Date(t).toLocaleDateString('ru-RU'):'';
 const posW=n=>n%10===1&&n%100!==11?'позиция':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'позиции':'позиций';
-function addBtn(p){const on=!!selOf()[keyOf(p)];return `<button class="add" data-a="${esc(keyOf(p))}" aria-pressed="${on}" aria-label="${on?'Убрать из ассортимента':'Добавить в ассортимент'}">${on?'✓':'+'}</button>`}
+function addBtn(p){const on=!!selOf()[keyOf(p)];return `<button class="add" data-a="${esc(keyOf(p))}" aria-pressed="${on}" aria-label="${on?'Убрать из ассортимента':'Добавить в ассортимент'}">${on?ICK:IPL}</button>`}
 function toggleSel(p){
  const c=cget(pick);if(!c||!p)return;const k=keyOf(p);
  if(c.items[k])delete c.items[k];else c.items[k]=Date.now();
  c.t=Date.now();save();
- document.querySelectorAll('.add[data-a="'+CSS.escape(k)+'"]').forEach(b=>{const on=!!c.items[k];b.setAttribute('aria-pressed',on);b.textContent=on?'✓':'+'});
+ document.querySelectorAll('.add[data-a="'+CSS.escape(k)+'"]').forEach(b=>{const on=!!c.items[k];b.setAttribute('aria-pressed',on);b.innerHTML=on?ICK:IPL});
  pickUI();renderCats();if(st.fav)renderList();
 }
 function pickUI(){
@@ -598,7 +601,7 @@ function renderClients(){
  $('#cout').innerHTML=`<div class="chead"><button class="back" id="cback">← Все клиенты</button><h2>${esc(c.name)}</h2><p class="hint" style="margin:0">${items.length} ${posW(items.length)} в ассортименте${c.t?' · изменён '+fmtD(c.t):''}</p>
  <div class="acts"><button class="btn g big" id="cpick">${items.length?'Добавить ещё позиции':'Подобрать позиции'}</button>${items.length?'<button class="btn" id="cshare">Отправить список</button>':''}<button class="btn" id="cren">Переименовать</button><button class="btn" id="cdel">Удалить</button></div>
  <p class="note" id="cmsg">${items.length?'':'Нажмите «Подобрать позиции» и дайте телефон клиенту: он листает справочник и нажимает «+» у нужных товаров.'}</p></div>
- ${Object.entries(groups).map(([g,ps])=>`<section class="group"><h2>${esc(g)} <span class="cn" style="font:500 13px Inter,sans-serif;color:var(--mute)">${ps.length}</span></h2><div class="list">${ps.map(p=>`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${esc(p.name)}</b><span class="meta"><span class="code">${esc(p.code||'—')}</span>${p.size?`<span>${esc(p.size)}</span>`:''}</span></span><span></span></button><button class="add rm" data-rm="${esc(keyOf(p))}" aria-label="Убрать из ассортимента клиента">×</button></div>`).join('')}</div></section>`).join('')}`;
+ ${Object.entries(groups).map(([g,ps])=>`<section class="group"><h2>${esc(g)} <span class="cn" style="font:500 13px Inter,sans-serif;color:var(--mute)">${ps.length}</span></h2><div class="list">${ps.map(p=>`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${esc(p.name)}</b><span class="meta"><span class="code">${esc(p.code||'—')}</span>${p.size?`<span>${esc(p.size)}</span>`:''}</span></span><span></span></button><button class="add rm" data-rm="${esc(keyOf(p))}" aria-label="Убрать из ассортимента клиента">${IX}</button></div>`).join('')}</div></section>`).join('')}`;
  $('#cback').onclick=()=>{curClient=null;renderClients();window.scrollTo(0,0)};
  $('#cpick').onclick=()=>startPick(curClient);
  $('#cren').onclick=()=>{
