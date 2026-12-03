@@ -303,7 +303,8 @@ const TRP=[
  [/^(\d+) позици[яий]$/,(m,a)=>a+' '+pw(a)],[/^изменён (.+)$/,'modificat $1'],
  [/^(\d+) позици[яий] в ассортименте(?: · изменён (.+))?$/,(m,a,b)=>a+' '+pw(a)+' în asortiment'+(b?' · modificat '+b:'')],
  [/^· ✓ офлайн$/,'· ✓ offline'],
- [/^Файл «(.+)» сохранён в загрузки\.$/,'Fișierul „$1” a fost salvat în descărcări.']
+ [/^Файл «(.+)» сохранён в загрузки\.$/,'Fișierul „$1” a fost salvat în descărcări.'],
+ [/^Файл «(.+)» сохранён\.$/,'Fișierul „$1” a fost salvat.']
 ];
 function tr(v){
  const k=(v||'').trim();if(!RO||!k||!/[а-яё]/i.test(k))return v;
@@ -657,7 +658,10 @@ function renderClients(){
   const lines=[L.title+': '+c.name,L.date+': '+new Date().toLocaleDateString('ru-RU')+' · '+items.length+' '+L.pos,''];
   for(const[g,ps]of Object.entries(groups)){lines.push(g.toUpperCase());ps.forEach((p,i)=>lines.push((i+1)+'. '+p.name+(p.size&&!p.name.includes(p.size)?' — '+p.size:'')+(p.code?' — '+L.code+' '+p.code:'')));lines.push('')}
   const name=(c.name.replace(/[\\/:*?"<>|]+/g,' ').trim()||'client')+'.txt';
-  const file=new File(['﻿'+lines.join('\r\n')],name,{type:'text/plain'});
+  const text='﻿'+lines.join('\r\n'),file=new File([text],name,{type:'text/plain'});
+  // Версия в Claude: файл отдаётся через разрешение downloads (обычное скачивание там запрещено)
+  const dl=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(dl){try{await dl.save({filename:name,data:text});$('#cmsg').textContent='Файл «'+name+'» сохранён.'}catch(e){if(!e||e.code!=='declined')$('#cmsg').textContent='Не получилось сохранить файл.'}return}
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:c.name});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$('#cmsg').textContent='Файл «'+name+'» сохранён в загрузки.'}catch(e){$('#cmsg').textContent='Не получилось сохранить файл.'}
  };
