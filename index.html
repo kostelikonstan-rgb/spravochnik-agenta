@@ -262,6 +262,17 @@ const saveShut=()=>{try{localStorage.setItem('cr-shut',JSON.stringify([...shut])
 let prog={items:{},fav:{},cats:null,t:0,clients:{}};
 let pick=null,curClient=null;try{pick=localStorage.getItem('cr-pick')||null}catch(e){}
 
+/* ---------- no double-tap zoom ---------- */
+// iPhone игнорирует touch-action внутри прокручиваемой карточки: второе быстрое нажатие гасим сами,
+// а если оно пришлось на кнопку или ссылку — нажимаем её вручную. Щипок двумя пальцами работает.
+let lastTap=0;
+document.addEventListener('touchend',e=>{
+ const now=Date.now(),quick=now-lastTap<350;lastTap=now;
+ if(!quick||e.touches.length||e.changedTouches.length!==1)return;
+ const t=e.target;if(!(t instanceof Element)||t.closest('input,textarea,select,[contenteditable]'))return;
+ e.preventDefault();const b=t.closest('button,a,label');if(b)b.click();
+},{passive:false});
+
 /* ---------- theme: light / dark ---------- */
 // По умолчанию — как на телефоне; кнопка закрепляет светлую или тёмную тему.
 const SUN='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
