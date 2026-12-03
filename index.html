@@ -3,44 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("cr-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ассортимент">
-<meta name="theme-color" content="#3f5216">
+<meta name="theme-color" content="#6e1a26">
 <title>Ассортимент: справочник агента</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool for a sales agent, used one-handed on a phone between visits
-   IDEA an Italian deli shelf label: olive-green band, tomato price-tag accent, product codes like shelf tickets
+   IDEA a Tuscan trattoria: wine-red band with a thin gold rule, terracotta accents, cream paper ground
    PICTURE the working catalogue itself: product photos in a dense list; in Learn, one large card with the product photo
-   COLOUR white ground, olive #3f5216 dominant band, tomato #d8442a accent, warm grey neutrals; night #12160d
-   TYPE Rubik for titles and codes, Inter for text
+   COLOUR cream #fbf6ee ground, wine #6e1a26 dominant band, terracotta #b5452a accent, gold #c9a978 rule; night #17110e
+   TYPE Playfair Display for titles, Rubik for codes and numbers, Inter for text
+   THEME follows the phone; the sun/moon button in the header fixes light or dark (localStorage cr-theme)
    LAYOUT sticky olive header with search; chips row; list. Bottom tab bar on phone, top tabs on wide screens */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12160d);--ink:light-dark(#1b1f14,#eef0e6);--mute:light-dark(#646a58,#a3a993);--line:light-dark(#e6e8df,#2a3021);--soft:light-dark(#f4f5ef,#1b2114);--olive:light-dark(#3f5216,#2c3a0f);--olive2:light-dark(#5d7424,#8fae3c);--tom:#d8442a;--tomsoft:light-dark(#fde9e4,#3a1a12);--ok:light-dark(#2f7d32,#6cc070)}
+/* «Тоскана»: --olive = винная шапка, --olive2 = терракотовые акценты, --tom = основной акцент (имена переменных остались с первой палитры) */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#17110e);--ink:light-dark(#2a1d17,#f3e9dc);--mute:light-dark(#7a6656,#b8a493);--line:light-dark(#e8dcc8,#33271f);--soft:light-dark(#f3eadc,#221a15);--olive:light-dark(#6e1a26,#3f0f16);--olive2:light-dark(#a8532f,#e08a5f);--tom:light-dark(#b5452a,#d9673f);--tomsoft:light-dark(#f8e6dc,#3a1c12);--ok:light-dark(#5d7424,#9dbb55);--gold:#c9a978}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,.code,.num{font-family:Rubik,Inter,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+.code,.num{font-family:Rubik,Inter,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--olive2);outline-offset:2px}
 img{max-width:100%;display:block}
-.top{position:sticky;top:0;z-index:5;background:var(--olive);color:#fff;padding:10px max(16px,env(safe-area-inset-left)) 12px}
+.top{position:sticky;top:0;z-index:5;background:var(--olive);color:#fff;border-bottom:3px solid var(--gold);padding:10px max(16px,env(safe-area-inset-left)) 12px}
 .toprow{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto}
 .top h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;flex:1}
 .top h1 small{display:block;font:500 13px Inter,sans-serif;opacity:.8}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
 .tabs button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:9px;font-weight:600;min-height:40px}
-.tabs button[aria-selected=true]{background:#fff;color:var(--olive)}
-:root[data-theme=dark] .tabs button[aria-selected=true]{color:#2c3a0f}
+.tabs button[aria-selected=true]{background:#fbf6ee;color:#6e1a26}
+.lang svg{display:block;margin:auto}
 .lang{flex:none;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:10px;padding:6px 10px;font:700 14px Rubik,sans-serif;min-height:40px;min-width:46px}
 .search{max-width:1100px;margin:10px auto 0;position:relative}
-.search input{width:100%;font-size:16px;border:0;border-radius:12px;padding:12px 44px 12px 14px;background:#fff;color:#1b1f14}
-.search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:#646a58;padding:0;display:none;place-items:center}
+.search input{width:100%;font-size:16px;border:0;border-radius:12px;padding:12px 44px 12px 14px;background:#fffaf2;color:#2a1d17}
+.search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:#7a6656;padding:0;display:none;place-items:center}
 .search.has button{display:grid}
 main{max-width:1100px;margin:auto;padding:0 16px 96px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none;position:sticky;top:var(--toph,120px);background:var(--bg);z-index:4}
@@ -103,7 +107,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 .mode{border:0;border-radius:16px;padding:16px;text-align:left;background:var(--soft);min-height:110px}
 .mode b{display:block;font:600 18px Rubik,sans-serif;margin-bottom:4px}
 .mode span{color:var(--mute);font-size:14px}
-.mode.hot{background:var(--olive);color:#fff}.mode.hot span{color:#dfe8c8}
+.mode.hot{background:var(--olive);color:#fff}.mode.hot span{color:#ecd9c4}
 .pick h3{font-size:17px;margin:0 0 8px}
 .bars{display:grid;gap:4px}
 .bar{display:grid;grid-template-columns:28px minmax(0,1fr) 3.5em;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:6px 0;min-height:44px;border-bottom:1px solid var(--line)}
@@ -182,6 +186,8 @@ body.picking .tabs{display:none}
  .tabs button{flex:1;min-height:46px;font-size:14px;padding:8px 4px}
  .card .two{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:10px}
  .top h1{font-size:20px}
+ .top h1 small{font-size:12px}
+ .toprow{gap:8px}
  .lhead{grid-template-columns:96px minmax(0,1fr);gap:14px}.ring{width:96px;height:96px}
  .lhead h2{font-size:21px}
 }
@@ -191,6 +197,7 @@ body.picking .tabs{display:none}
 <header class="top" id="top">
  <div class="toprow">
   <h1>Ассортимент <small id="sub">загрузка каталога…</small></h1>
+  <button class="lang" id="theme" aria-label="Тема"></button>
   <button class="lang" id="lang">RO</button>
   <nav class="tabs" role="tablist">
    <button role="tab" id="t-catalog" aria-selected="true">Справочник</button>
@@ -255,14 +262,26 @@ const saveShut=()=>{try{localStorage.setItem('cr-shut',JSON.stringify([...shut])
 let prog={items:{},fav:{},cats:null,t:0,clients:{}};
 let pick=null,curClient=null;try{pick=localStorage.getItem('cr-pick')||null}catch(e){}
 
+/* ---------- theme: light / dark ---------- */
+// По умолчанию — как на телефоне; кнопка закрепляет светлую или тёмную тему.
+const SUN='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mq.matches};
+function themeUI(){const d=isDark();$('#theme').innerHTML=d?SUN:MOON;$('#theme').setAttribute('aria-label',d?'Светлая тема':'Тёмная тема');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#3f0f16':'#6e1a26'}
+try{const t=localStorage.getItem('cr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+themeUI();mq.addEventListener&&mq.addEventListener('change',themeUI);
+$('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cr-theme',t)}catch(e){}themeUI()};
+
 /* ---------- language: ru / ro ---------- */
 // Тексты в коде — на русском; в румынском режиме переводчик подменяет их на экране (словарь + шаблоны).
 // Язык переключается без перезагрузки: вкладка, прокрутка, открытая карточка и тест остаются на месте.
 let RO=(()=>{try{return localStorage.getItem('cr-lang')==='ro'}catch(e){return false}})();
 const TR={"Ассортимент":"Asortiment","загрузка каталога…":"se încarcă catalogul…","Справочник":"Catalog","Блюда":"Feluri","Обучение":"Învățare","Клиенты":"Clienți","Название, код или часть слова":"Denumire, cod sau parte din cuvânt","Поиск":"Căutare","Очистить":"Șterge","Загружаю товары…":"Se încarcă produsele…","Товар считается выученным, когда вы узнали его 3 раза подряд с перерывами.":"Un produs e considerat învățat după ce l-ați recunoscut de 3 ori la rând, cu pauze.","Карточки":"Cartonașe","Фото → вспомнить название и фасовку":"Foto → amintiți-vă denumirea și ambalajul","Тест":"Test","10 вопросов: по фото выбрать, что это за товар":"10 întrebări: după foto alegeți ce produs este","Работа над ошибками":"Lucru pe greșeli","Товары, которые вы путаете":"Produsele pe care le confundați","Что учим":"Ce învățăm","Прогресс сохраняется в этом браузере.":"Progresul se salvează în acest browser.","Прогресс сохраняется в вашем аккаунте: одинаковый на телефоне и компьютере.":"Progresul se salvează în contul dvs.: același pe telefon și calculator.","Прогресс сохраняется только в этом браузере.":"Progresul se salvează doar în acest browser.","Сбросить прогресс":"Resetează progresul","Точно сбросить? Нажмите ещё раз":"Sigur resetați? Apăsați încă o dată","Подбор для":"Selecție pentru","Выбрано:":"Selectate:","Готово":"Gata","Все":"Toate","✓ Выбрано":"✓ Selectate","★ Избранное":"★ Favorite","Свернуть все":"Restrânge tot","Развернуть все":"Extinde tot","Ничего не найдено. Попробуйте часть слова или код.":"Nu s-a găsit nimic. Încercați o parte din cuvânt sau codul.","Отмечайте нужные товары звёздочкой в карточке товара.":"Marcați produsele necesare cu steluța din fișa produsului.","Пока ничего не выбрано. Нажимайте «+» у нужных товаров.":"Încă nu ați ales nimic. Apăsați „+” la produsele dorite.","нет фото":"fără foto","Закрыть":"Închide","нет в наличии":"nu este în stoc","Характеристики":"Caracteristici","Описание":"Descriere","★ В избранном":"★ În favorite","☆ В избранное":"☆ La favorite","На сайте ↗":"Pe site ↗","+ Добавить в мой ассортимент":"+ Adaugă în asortimentul meu","✓ Выбрано — нажмите, чтобы убрать":"✓ Selectat — apăsați pentru a scoate","Ещё не встречался в обучении":"Încă nu a apărut la învățare","Увидели блюдо в меню ресторана — откройте его и посмотрите, что из каталога ему подходит.":"Ați văzut un fel în meniul restaurantului — deschideți-l și vedeți ce din catalog i se potrivește.","Такого блюда нет в списке. Попробуйте поиск по товару во вкладке «Справочник».":"Acest fel nu este în listă. Încercați căutarea produsului în fila „Catalog”.","готовое решение":"soluție gata","В каталоге сейчас нет.":"Momentan nu este în catalog.","Блюдо из меню: карбонара, пепперони…":"Fel din meniu: carbonara, pepperoni…","В выбранных разделах всё повторено — загляните завтра":"În secțiunile alese totul e repetat — reveniți mâine","Ошибок пока нет":"Încă nu sunt greșeli","Выберите хотя бы один раздел":"Alegeți cel puțin o secțiune","Ошибок нет — отлично!":"Nicio greșeală — excelent!","← Выйти":"← Ieșire","Что это за товар?":"Ce produs este acesta?","Не вспомнил":"Nu mi-am amintit","Вспомнил":"Mi-am amintit","Что это?":"Ce este?","Назовите про себя название и фасовку":"Spuneți în gând denumirea și ambalajul","Показать ответ":"Arată răspunsul","Дальше":"Mai departe","Без единой ошибки!":"Fără nicio greșeală!","Хороший результат":"Rezultat bun","Есть что повторить":"Mai e de repetat","Стоит повторить":"De repetat","К разделам":"La secțiuni","Ещё раунд":"Încă o rundă","Новый клиент, например Pablo Restobar":"Client nou, de ex. Pablo Restobar","Название клиента":"Denumirea clientului","Добавить":"Adaugă","Клиентов пока нет. Добавьте ресторан или магазин — потом дайте клиенту телефон, и он сам отметит нужные позиции из справочника.":"Încă nu aveți clienți. Adăugați un restaurant sau un magazin — apoi dați telefonul clientului, iar el va marca singur pozițiile dorite din catalog.","← Все клиенты":"← Toți clienții","Добавить ещё позиции":"Adaugă încă poziții","Подобрать позиции":"Alege pozițiile","Отправить список":"Trimite lista","Переименовать":"Redenumește","Удалить":"Șterge","Точно удалить? Нажмите ещё раз":"Sigur ștergeți? Apăsați încă o dată","Нажмите «Подобрать позиции» и дайте телефон клиенту: он листает справочник и нажимает «+» у нужных товаров.":"Apăsați „Alege pozițiile” și dați telefonul clientului: el răsfoiește catalogul și apasă „+” la produsele dorite.","Сохранить":"Salvează","Список скопирован — вставьте его в сообщение.":"Lista a fost copiată — lipiți-o în mesaj.","Не получилось скопировать автоматически.":"Nu s-a putut copia automat.","Убрать из ассортимента клиента":"Scoate din asortimentul clientului","Добавить в ассортимент":"Adaugă în asortiment","Убрать из ассортимента":"Scoate din asortiment","в избранном":"în favorite","выучено":"învățat","Не удалось загрузить каталог. Обновите страницу.":"Catalogul nu s-a putut încărca. Reîmprospătați pagina."};
+Object.assign(TR,{"Тема":"Temă","Светлая тема":"Temă luminoasă","Тёмная тема":"Temă întunecată"});
 const pw=n=>n==1?'poziție':'poziții';
 const TRP=[
- [/^(\d+) товаров · данные сайта на ([\d./]+)(.*)$/,(m,a,b,c)=>a+' produse · date de pe site din '+b+c.replace('✓ работает офлайн','✓ funcționează offline')],
+ [/^(\d+) товаров · ([\d./]+)(.*)$/,(m,a,b,c)=>a+' produse · '+b+c.replace('✓ офлайн','✓ offline')],
  [/^Найдено: (\d+)$/,'Găsite: $1'],[/^Код (.+)$/,'Cod $1'],
  [/^Обучение: (выучен|в процессе) · верно (\d+), ошибок (\d+)$/,(m,a,b,c)=>'Învățare: '+(a==='выучен'?'învățat':'în proces')+' · corect '+b+', greșeli '+c],
  [/^Рядом на полке: (.+)$/,'Pe același raft: $1'],[/^Выучено (\d+) из (\d+)$/,'Învățate $1 din $2'],
@@ -271,7 +290,7 @@ const TRP=[
  [/^Из каталога подходит (\d+) позиций\. Нажмите на товар, чтобы открыть карточку\.$/,'Din catalog se potrivesc $1 poziții. Apăsați pe produs pentru a deschide fișa.'],
  [/^(\d+) позици[яий]$/,(m,a)=>a+' '+pw(a)],[/^изменён (.+)$/,'modificat $1'],
  [/^(\d+) позици[яий] в ассортименте(?: · изменён (.+))?$/,(m,a,b)=>a+' '+pw(a)+' în asortiment'+(b?' · modificat '+b:'')],
- [/^· ✓ работает офлайн$/,'· ✓ funcționează offline']
+ [/^· ✓ офлайн$/,'· ✓ offline']
 ];
 function tr(v){
  const k=(v||'').trim();if(!RO||!k||!/[а-яё]/i.test(k))return v;
@@ -375,7 +394,7 @@ const where=p=>{const c=RO&&RO_CAT[p.cat]||p.cat,s=p.sub&&(RO&&RO_SUB[p.cat+'|'+
 // Ключ группы для сворачивания — всегда русский, чтобы свёрнутые разделы не зависели от языка
 const gkey=p=>p.sub?p.cat+' · '+p.sub:p.cat;
 let UPD='';
-function setSub(){if(!P.length)return;const e=$('#sub');e.textContent=P.length+' товаров · данные сайта на '+new Date(UPD).toLocaleDateString('ru-RU')+(e.dataset.off?' · ✓ работает офлайн':'')}
+function setSub(){if(!P.length)return;const e=$('#sub');e.textContent=P.length+' товаров · '+new Date(UPD).toLocaleDateString('ru-RU')+(e.dataset.off?' · ✓ офлайн':'')}
 
 Promise.all([fetch('products.json').then(r=>r.json()),fetch('dishes.json').then(r=>r.json()).catch(()=>[])]).then(async([d,ds])=>{
  P=d.products;DISHES=ds;UPD=d.updated;CATS=d.categories.filter(c=>P.some(p=>p.cat===c.name));
@@ -649,7 +668,7 @@ pickUI();route();
    for(let i=0;i<60;i++){
     const names=await caches.keys();let n=0;
     for(const k of names.filter(k=>k.startsWith('cr-')))n=Math.max(n,(await (await caches.open(k)).keys()).length);
-    if(n>=need){setTimeout(()=>mark('✓ работает офлайн'),1500);return}
+    if(n>=need){setTimeout(()=>mark('✓ офлайн'),1500);return}
     await new Promise(r=>setTimeout(r,2000));
    }
   }).catch(()=>{});
