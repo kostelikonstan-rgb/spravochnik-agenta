@@ -78,7 +78,8 @@ mark{background:var(--tomsoft);color:inherit;border-radius:3px}
 .sheet{position:fixed;inset:0;z-index:20;display:none}
 .sheet.open{display:block}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
+.sheet .bd{touch-action:none}
+.sheet .pn{overscroll-behavior:contain;position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
 .pn .x{position:sticky;top:0;z-index:3;display:grid;place-items:center;padding:0;margin:0 0 -44px auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .hero{background:#fff;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;height:min(42vh,320px);margin:0 0 14px;overflow:hidden;padding:8px}
 .hero img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
@@ -457,14 +458,18 @@ function openP(p){
  <div class="acts">${pick?'':`<button class="btn ${prog.fav[k]?'p':''}" id="fv">${prog.fav[k]?'★ В избранном':'☆ В избранное'}</button>`}${/^https:\/\//.test(p.url)?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">На сайте ↗</a>`:''}</div>
  ${pick?'':`<p class="hint">${i.t?`Обучение: ${learned(p)?'выучен':'в процессе'} · верно ${i.r}, ошибок ${i.w}`:'Ещё не встречался в обучении'}</p>`}
  ${sib.length?`<h3>Рядом на полке: ${esc(where(p).split(" · ").pop())}</h3><div class="sib">${sib.map(x=>`<button data-k="${esc(keyOf(x))}">${img(x)}${esc(x.name)}</button>`).join('')}</div>`:''}`;
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;
+ $('#sheet').classList.add('open');lockScroll();$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;
  $('#cl').onclick=closeP;
  if(backTo)$('#bk').onclick=()=>openDish(backTo);
  if(pick)$('#pa').onclick=()=>{toggleSel(p);openP(p)};
  else $('#fv').onclick=()=>{if(prog.fav[k])delete prog.fav[k];else prog.fav[k]=1;save();openP(p);renderCats();renderList()};
  $('#pn').querySelectorAll('.sib button').forEach(b=>b.onclick=()=>openP(byKey[b.dataset.k]));
 }
-function closeP(){backTo=null;openNow=null;$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true')}
+function closeP(){backTo=null;openNow=null;$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true');unlockScroll()}
+// Пока карточка открыта, страница под ней не прокручивается (на iPhone прокрутка «проваливалась» на фон)
+let lockY=null;
+function lockScroll(){if(lockY!==null)return;lockY=scrollY;Object.assign(document.body.style,{position:'fixed',top:-lockY+'px',left:'0',right:'0'})}
+function unlockScroll(){if(lockY===null)return;Object.assign(document.body.style,{position:'',top:'',left:'',right:''});scrollTo(0,lockY);lockY=null}
 
 /* ---------- dishes ---------- */
 let DISHES=[],backTo=null,dg='';
@@ -501,7 +506,7 @@ function openDish(d){
  <p class="g" style="color:var(--olive2);font-weight:600;margin:0 0 4px">${esc(d.g)}</p><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p>
  <p class="hint">Из каталога подходит ${d.all.length} позиций. Нажмите на товар, чтобы открыть карточку.</p>
  ${d.i.map(ing=>`<section class="ing"><h3><button class="tog" aria-expanded="true"><span class="ar">▾</span><span>${esc(ing.n)}</span>${ing.ready?'<span class="badge">готовое решение</span>':''}<span class="cn">${ing.items.length}</span></button></h3><div class="ib">${ing.note?`<p class="note">${esc(ing.note)}</p>`:''}${ing.items.length?packRows(ing.items):'<p class="note">В каталоге сейчас нет.</p>'}</div></section>`).join('')}`;
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;
+ $('#sheet').classList.add('open');lockScroll();$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;
  $('#cl').onclick=closeP;
  $('#pn').querySelectorAll('button.row,.sz').forEach(b=>b.onclick=()=>{backTo=d;openP(byKey[b.dataset.k])});
  $('#pn').querySelectorAll('.ing .tog').forEach(t=>t.onclick=()=>{const open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);t.closest('.ing').querySelector('.ib').hidden=!open});
