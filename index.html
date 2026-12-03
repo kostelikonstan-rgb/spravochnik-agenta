@@ -663,7 +663,15 @@ pickUI();route();
  const sub=document.getElementById('sub');
  const mark=t=>{if(sub&&!sub.dataset.off){sub.dataset.off=1;sub.textContent+=' · '+t}};
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+  // Новая версия: как только она скачана и включилась — один раз перезагрузить страницу.
+  // На iPhone приложение с экрана «Домой» при «закрытии» только сворачивается, поэтому
+  // проверяем обновление и при каждом возвращении в приложение.
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+   return navigator.serviceWorker.ready;
+  }).then(async()=>{
    const need=17;
    for(let i=0;i<60;i++){
     const names=await caches.keys();let n=0;
