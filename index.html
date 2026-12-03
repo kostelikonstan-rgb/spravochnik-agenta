@@ -256,8 +256,8 @@ let pick=null,curClient=null;try{pick=localStorage.getItem('cr-pick')||null}catc
 
 /* ---------- language: ru / ro ---------- */
 // Тексты в коде — на русском; в румынском режиме переводчик подменяет их на экране (словарь + шаблоны).
-const LANG=(()=>{try{return localStorage.getItem('cr-lang')==='ro'?'ro':'ru'}catch(e){return 'ru'}})();
-const RO=LANG==='ro';
+// Язык переключается без перезагрузки: вкладка, прокрутка, открытая карточка и тест остаются на месте.
+let RO=(()=>{try{return localStorage.getItem('cr-lang')==='ro'}catch(e){return false}})();
 const TR={"Ассортимент":"Asortiment","загрузка каталога…":"se încarcă catalogul…","Справочник":"Catalog","Блюда":"Feluri","Обучение":"Învățare","Клиенты":"Clienți","Название, код или часть слова":"Denumire, cod sau parte din cuvânt","Поиск":"Căutare","Очистить":"Șterge","Загружаю товары…":"Se încarcă produsele…","Товар считается выученным, когда вы узнали его 3 раза подряд с перерывами.":"Un produs e considerat învățat după ce l-ați recunoscut de 3 ori la rând, cu pauze.","Карточки":"Cartonașe","Фото → вспомнить название и фасовку":"Foto → amintiți-vă denumirea și ambalajul","Тест":"Test","10 вопросов: по фото выбрать, что это за товар":"10 întrebări: după foto alegeți ce produs este","Работа над ошибками":"Lucru pe greșeli","Товары, которые вы путаете":"Produsele pe care le confundați","Что учим":"Ce învățăm","Прогресс сохраняется в этом браузере.":"Progresul se salvează în acest browser.","Прогресс сохраняется в вашем аккаунте: одинаковый на телефоне и компьютере.":"Progresul se salvează în contul dvs.: același pe telefon și calculator.","Прогресс сохраняется только в этом браузере.":"Progresul se salvează doar în acest browser.","Сбросить прогресс":"Resetează progresul","Точно сбросить? Нажмите ещё раз":"Sigur resetați? Apăsați încă o dată","Подбор для":"Selecție pentru","Выбрано:":"Selectate:","Готово":"Gata","Все":"Toate","✓ Выбрано":"✓ Selectate","★ Избранное":"★ Favorite","Свернуть все":"Restrânge tot","Развернуть все":"Extinde tot","Ничего не найдено. Попробуйте часть слова или код.":"Nu s-a găsit nimic. Încercați o parte din cuvânt sau codul.","Отмечайте нужные товары звёздочкой в карточке товара.":"Marcați produsele necesare cu steluța din fișa produsului.","Пока ничего не выбрано. Нажимайте «+» у нужных товаров.":"Încă nu ați ales nimic. Apăsați „+” la produsele dorite.","нет фото":"fără foto","Закрыть":"Închide","нет в наличии":"nu este în stoc","Характеристики":"Caracteristici","Описание":"Descriere","★ В избранном":"★ În favorite","☆ В избранное":"☆ La favorite","На сайте ↗":"Pe site ↗","+ Добавить в мой ассортимент":"+ Adaugă în asortimentul meu","✓ Выбрано — нажмите, чтобы убрать":"✓ Selectat — apăsați pentru a scoate","Ещё не встречался в обучении":"Încă nu a apărut la învățare","Увидели блюдо в меню ресторана — откройте его и посмотрите, что из каталога ему подходит.":"Ați văzut un fel în meniul restaurantului — deschideți-l și vedeți ce din catalog i se potrivește.","Такого блюда нет в списке. Попробуйте поиск по товару во вкладке «Справочник».":"Acest fel nu este în listă. Încercați căutarea produsului în fila „Catalog”.","готовое решение":"soluție gata","В каталоге сейчас нет.":"Momentan nu este în catalog.","Блюдо из меню: карбонара, пепперони…":"Fel din meniu: carbonara, pepperoni…","В выбранных разделах всё повторено — загляните завтра":"În secțiunile alese totul e repetat — reveniți mâine","Ошибок пока нет":"Încă nu sunt greșeli","Выберите хотя бы один раздел":"Alegeți cel puțin o secțiune","Ошибок нет — отлично!":"Nicio greșeală — excelent!","← Выйти":"← Ieșire","Что это за товар?":"Ce produs este acesta?","Не вспомнил":"Nu mi-am amintit","Вспомнил":"Mi-am amintit","Что это?":"Ce este?","Назовите про себя название и фасовку":"Spuneți în gând denumirea și ambalajul","Показать ответ":"Arată răspunsul","Дальше":"Mai departe","Без единой ошибки!":"Fără nicio greșeală!","Хороший результат":"Rezultat bun","Есть что повторить":"Mai e de repetat","Стоит повторить":"De repetat","К разделам":"La secțiuni","Ещё раунд":"Încă o rundă","Новый клиент, например Pablo Restobar":"Client nou, de ex. Pablo Restobar","Название клиента":"Denumirea clientului","Добавить":"Adaugă","Клиентов пока нет. Добавьте ресторан или магазин — потом дайте клиенту телефон, и он сам отметит нужные позиции из справочника.":"Încă nu aveți clienți. Adăugați un restaurant sau un magazin — apoi dați telefonul clientului, iar el va marca singur pozițiile dorite din catalog.","← Все клиенты":"← Toți clienții","Добавить ещё позиции":"Adaugă încă poziții","Подобрать позиции":"Alege pozițiile","Отправить список":"Trimite lista","Переименовать":"Redenumește","Удалить":"Șterge","Точно удалить? Нажмите ещё раз":"Sigur ștergeți? Apăsați încă o dată","Нажмите «Подобрать позиции» и дайте телефон клиенту: он листает справочник и нажимает «+» у нужных товаров.":"Apăsați „Alege pozițiile” și dați telefonul clientului: el răsfoiește catalogul și apasă „+” la produsele dorite.","Сохранить":"Salvează","Список скопирован — вставьте его в сообщение.":"Lista a fost copiată — lipiți-o în mesaj.","Не получилось скопировать автоматически.":"Nu s-a putut copia automat.","Убрать из ассортимента клиента":"Scoate din asortimentul clientului","Добавить в ассортимент":"Adaugă în asortiment","Убрать из ассортимента":"Scoate din asortiment","в избранном":"în favorite","выучено":"învățat","Не удалось загрузить каталог. Обновите страницу.":"Catalogul nu s-a putut încărca. Reîmprospătați pagina."};
 const pw=n=>n==1?'poziție':'poziții';
 const TRP=[
@@ -273,33 +273,64 @@ const TRP=[
  [/^· ✓ работает офлайн$/,'· ✓ funcționează offline']
 ];
 function tr(v){
- const k=(v||'').trim();if(!k||!/[а-яё]/i.test(k))return v;
+ const k=(v||'').trim();if(!RO||!k||!/[а-яё]/i.test(k))return v;
  let r=TR[k];if(r==null)for(const[re,to]of TRP)if(re.test(k)){r=k.replace(re,to);break}
  return r==null?v:v.replace(k,r);
 }
+// Исходный русский текст каждого переведённого узла/атрибута — чтобы вернуть его при переключении на русский
+const ORIG=new WeakMap(),ORIGA=new WeakMap(),ATTRS=['placeholder','aria-label','alt','title'];
+function trNode(n){const v=n.nodeValue,t=tr(v);if(t!==v){ORIG.set(n,v);n.nodeValue=t}}
+function trAttrs(e){for(const a of ATTRS)if(e.hasAttribute(a)){const v=e.getAttribute(a),t=tr(v);if(t!==v){const o=ORIGA.get(e)||{};o[a]=v;ORIGA.set(e,o);e.setAttribute(a,t)}}}
 function trDom(root){
- if(root.nodeType===3){const t=tr(root.nodeValue);if(t!==root.nodeValue)root.nodeValue=t;return}
+ if(root.nodeType===3)return trNode(root);
  if(root.nodeType!==1)return;
- for(const a of['placeholder','aria-label','alt','title'])if(root.hasAttribute&&root.hasAttribute(a)){const v=root.getAttribute(a),t=tr(v);if(t!==v)root.setAttribute(a,t)}
- const w=document.createTreeWalker(root,5);let n;
- while((n=w.nextNode()))if(n.nodeType===3){const t=tr(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}else for(const a of['placeholder','aria-label','alt','title'])if(n.hasAttribute(a)){const v=n.getAttribute(a),t=tr(v);if(t!==v)n.setAttribute(a,t)}
+ trAttrs(root);const w=document.createTreeWalker(root,5);let n;
+ while((n=w.nextNode()))n.nodeType===3?trNode(n):trAttrs(n);
 }
-if(RO){
- document.documentElement.lang='ro';trDom(document.body);
- new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trDom);else trDom(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','alt','title']});
+function unDom(){
+ const w=document.createTreeWalker(document.body,5);let n;
+ while((n=w.nextNode())){if(n.nodeType===3){const o=ORIG.get(n);if(o!=null){n.nodeValue=o;ORIG.delete(n)}}else{const o=ORIGA.get(n);if(o){for(const a in o)n.setAttribute(a,o[a]);ORIGA.delete(n)}}}
 }
-$('#lang').textContent=RO?'RU':'RO';$('#lang').setAttribute('aria-label',RO?'Limba: română. Перейти на русский':'Язык: русский. Treceți la română');
-$('#lang').onclick=()=>{try{localStorage.setItem('cr-lang',RO?'ru':'ro')}catch(e){}location.reload()};
-// Перевод данных: товары (с сайта), разделы и блюда
-let RO_CAT={},RO_SUB={};
+new MutationObserver(ms=>{if(!RO)return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trDom);else trDom(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+// Перевод данных: товары (с сайта), разделы и блюда. Русские данные хранятся в p._ru, румынские в p._ro.
+let RO_CAT={},RO_SUB={},roData=null,roLoading=null;
 const roSize=s=>s.replace('на вес, за кг','la greutate, per kg').replace('на вес','la greutate').replace(/кг/g,'kg').replace(/мл/g,'ml').replace(/шт/g,'buc').replace(/г/g,'g').replace(/л/g,'l');
-function applyRo(ro){
- if(!RO||!ro)return;
- RO_CAT=ro.cats||{};for(const[k,v]of Object.entries(ro.subs||{})){RO_SUB[k]=v;TR[k.split('|')[1]]=TR[k.split('|')[1]]||v}
- for(const[k,v]of Object.entries(RO_CAT))TR[k]=v;
- for(const p of P){const r=ro.p[p.code||p.url];p.size=roSize(p.size||'');if(!r)continue;p.nameRu=p.name;p.name=r.n;p.desc=r.d||p.desc;p.specs=r.s&&r.s.length?r.s:p.specs;if(r.u)p.url=r.u}
- const D=ro.dishes;if(D)for(const d of DISHES){const x=D.dish[d.id];if(x){d.n=x[0];d.d=x[1]}d.g=D.g[d.g]||d.g;for(const i of d.i){i.n=D.ing[i.n]||i.n;if(i.note)i.note=D.note[i.note]||i.note}}
+function keepRu(){
+ for(const p of P)p._ru={name:p.name,desc:p.desc,specs:p.specs,url:p.url,size:p.size||''};
+ for(const d of DISHES){d._ru={n:d.n,d:d.d,g:d.g};for(const i of d.i)i._ru={n:i.n,note:i.note}}
 }
+function prepRo(ro){
+ if(!ro||roData)return;roData=ro;
+ RO_CAT=ro.cats||{};for(const[k,v]of Object.entries(ro.subs||{})){RO_SUB[k]=v;const s=k.split('|')[1];TR[s]=TR[s]||v}
+ for(const[k,v]of Object.entries(RO_CAT))TR[k]=v;
+ for(const p of P){const r=ro.p[p.code||p._ru.url],u=p._ru;p._ro={name:r?r.n:u.name,desc:r&&r.d||u.desc,specs:r&&r.s&&r.s.length?r.s:u.specs,url:r&&r.u||u.url,size:roSize(u.size)}}
+ const D=ro.dishes||{dish:{},g:{},ing:{},note:{}};
+ for(const d of DISHES){const x=D.dish[d.id],u=d._ru;d._ro={n:x?x[0]:u.n,d:x?x[1]:u.d,g:D.g[u.g]||u.g};for(const i of d.i)i._ro={n:D.ing[i._ru.n]||i._ru.n,note:i._ru.note&&(D.note[i._ru.note]||i._ru.note)}}
+ // поиск понимает оба языка
+ for(const p of P)p._n=norm([p._ru.name,p._ro.name,p.code,p.brand,p.cat,p.sub,RO_CAT[p.cat],RO_SUB[p.cat+'|'+p.sub]].join(' '));
+ for(const d of DISHES)d._n=norm([d._n,d._ro.n,d._ro.g,d._ro.d,...d.i.map(i=>i._ro.n)].join(' '));
+}
+function useLang(){
+ const ro=RO&&roData;
+ for(const p of P)Object.assign(p,ro?p._ro:p._ru);
+ for(const d of DISHES){Object.assign(d,ro?d._ro:d._ru);for(const i of d.i)Object.assign(i,ro?i._ro:i._ru)}
+}
+const loadRo=()=>roData?Promise.resolve(roData):(roLoading=roLoading||fetch('ro.json').then(r=>r.json()).then(ro=>{prepRo(ro);return ro}).catch(()=>{roLoading=null;return null}));
+function langBtn(){document.documentElement.lang=RO?'ro':'ru';$('#lang').textContent=RO?'RU':'RO';$('#lang').setAttribute('aria-label',RO?'Limba: română. Перейти на русский':'Язык: русский. Treceți la română')}
+async function setLang(ro){
+ if(ro&&!(await loadRo()))return;   // нет перевода (нет сети и не в кэше) — остаёмся на русском
+ RO=ro;try{localStorage.setItem('cr-lang',ro?'ro':'ru')}catch(e){}
+ langBtn();useLang();
+ if(!RO)unDom();
+ const y=scrollY,ps=$('#pn').scrollTop;
+ dg='';setSub();renderAll();route();
+ if(S)step();
+ if(openNow&&$('#sheet').classList.contains('open')){openNow.t==='p'?openP(openNow.x,true):openDish(openNow.x,true);$('#pn').scrollTop=ps}
+ if(RO)trDom(document.body);
+ scrollTo(0,y);
+}
+langBtn();
+$('#lang').onclick=()=>setLang(!RO);
 
 /* ---------- storage: localStorage + per-user db doc ---------- */
 try{const s=JSON.parse(localStorage.getItem('cr-prog')||'null');if(s&&s.items)prog=Object.assign(prog,s)}catch(e){}
@@ -338,16 +369,21 @@ function loadPacks(){
  for(let i=0;i<NPACK;i++)fetch('imgpack/p'+i+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{Object.assign(IMG,d);ok++;document.querySelectorAll('img[data-i]').forEach(e=>{const u=d[e.dataset.i];if(u)e.src=u})}).catch(()=>{}).finally(()=>{if(++done===NPACK&&!ok){imgDirect=true;document.querySelectorAll('img[data-i]').forEach(e=>e.src=e.dataset.i)}});
 }
 const where=p=>{const c=RO&&RO_CAT[p.cat]||p.cat,s=p.sub&&(RO&&RO_SUB[p.cat+'|'+p.sub]||p.sub);return s?c+' · '+s:c};
+// Ключ группы для сворачивания — всегда русский, чтобы свёрнутые разделы не зависели от языка
+const gkey=p=>p.sub?p.cat+' · '+p.sub:p.cat;
+let UPD='';
+function setSub(){if(!P.length)return;const e=$('#sub');e.textContent=P.length+' товаров · данные сайта на '+new Date(UPD).toLocaleDateString('ru-RU')+(e.dataset.off?' · ✓ работает офлайн':'')}
 
-Promise.all([fetch('products.json').then(r=>r.json()),fetch('dishes.json').then(r=>r.json()).catch(()=>[]),RO?fetch('ro.json').then(r=>r.json()).catch(()=>null):null]).then(([d,ds,ro])=>{
- P=d.products;DISHES=ds;CATS=d.categories.filter(c=>P.some(p=>p.cat===c.name));
- P.forEach(p=>{byKey[keyOf(p)]=p});
- $('#sub').textContent=P.length+' товаров · данные сайта на '+new Date(d.updated).toLocaleDateString('ru-RU');
+Promise.all([fetch('products.json').then(r=>r.json()),fetch('dishes.json').then(r=>r.json()).catch(()=>[])]).then(async([d,ds])=>{
+ P=d.products;DISHES=ds;UPD=d.updated;CATS=d.categories.filter(c=>P.some(p=>p.cat===c.name));
+ P.forEach(p=>{byKey[keyOf(p)]=p;p._n=norm([p.name,p.code,p.brand,p.cat,p.sub].join(' '))});
  if(!prog.cats)prog.cats=CATS.map(c=>c.name);
- prepDishes();applyRo(ro);
- P.forEach(p=>{p._n=norm([p.name,p.nameRu,p.code,p.brand,p.cat,p.sub,where(p)].join(' '))});
- for(const d of DISHES)d._n=norm([d.n,d.alt,d.g,d.d,...d.i.map(i=>i.n),d._n].join(' '));
+ prepDishes();keepRu();
+ if(RO&&!(await loadRo()))RO=false;
+ langBtn();useLang();setSub();
  route();renderAll();loadPacks();
+ if(RO)trDom(document.body);
+ else loadRo();   // румынский перевод подгружается заранее, чтобы переключение было мгновенным
 }).catch(()=>{$('#out').innerHTML='<p class="empty">Не удалось загрузить каталог. Обновите страницу.</p>'});
 
 /* ---------- catalog ---------- */
@@ -367,13 +403,14 @@ function renderList(){
  let L=P.filter(p=>(!st.fav||favs[keyOf(p)])&&(st.fav||!st.cat||p.cat===st.cat)&&(!st.sub||p.sub===st.sub)&&words.every(w=>p._n.includes(w)));
  $('#count').textContent=L.length?`Найдено: ${L.length}`:'';
  if(!L.length){$('#out').innerHTML=`<p class="empty">${st.fav?(pick?'Пока ничего не выбрано. Нажимайте «+» у нужных товаров.':'Отмечайте нужные товары звёздочкой в карточке товара.'):'Ничего не найдено. Попробуйте часть слова или код.'}</p>`;return}
- const groups={};for(const p of L){const g=words.length||st.fav?'':where(p);(groups[g]=groups[g]||[]).push(p)}
+ const groups={};for(const p of L){const g=words.length||st.fav?'':gkey(p);(groups[g]=groups[g]||[]).push(p)}
  const gk=Object.keys(groups).filter(Boolean),allShut=gk.length&&gk.every(g=>shut.has(g));
  $('#fold').hidden=gk.length<2;$('#fold').textContent=allShut?'Развернуть все':'Свернуть все';$('#fold').dataset.all=allShut?'1':'';
- $('#out').innerHTML=Object.entries(groups).map(([g,ps])=>`<section class="group">${g?`<h2><button class="tog" data-g="${esc(g)}" aria-expanded="${!shut.has(g)}"><span class="ar">▾</span><span>${esc(g)}</span><span class="cn">${ps.length}</span></button></h2>`:''}<div class="list"${g&&shut.has(g)?' hidden':''}>${ps.map(p=>pick?`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta">${p.size?`<span>${esc(p.size)}</span>`:''}${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span><span></span></button>${addBtn(p)}</div>`:`<button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta"><span class="code">${hl(p.code||'—',words)}</span>${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span>${prog.fav[keyOf(p)]?'<span class="star" aria-label="в избранном">★</span>':learned(p)?'<span class="star" style="color:var(--ok)" aria-label="выучено">✓</span>':''}</button>`).join('')}</div></section>`).join('');
+ $('#out').innerHTML=Object.entries(groups).map(([g,ps])=>`<section class="group">${g?`<h2><button class="tog" data-g="${esc(g)}" aria-expanded="${!shut.has(g)}"><span class="ar">▾</span><span>${esc(where(ps[0]))}</span><span class="cn">${ps.length}</span></button></h2>`:''}<div class="list"${g&&shut.has(g)?' hidden':''}>${ps.map(p=>pick?`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta">${p.size?`<span>${esc(p.size)}</span>`:''}${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span><span></span></button>${addBtn(p)}</div>`:`<button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta"><span class="code">${hl(p.code||'—',words)}</span>${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span>${prog.fav[keyOf(p)]?'<span class="star" aria-label="в избранном">★</span>':learned(p)?'<span class="star" style="color:var(--ok)" aria-label="выучено">✓</span>':''}</button>`).join('')}</div></section>`).join('');
 }
+let openNow=null;
 function openP(p){
- const k=keyOf(p),i=it(p);
+ openNow={t:'p',x:p};const k=keyOf(p),i=it(p);
  const sib=P.filter(x=>x!==p&&x.cat===p.cat&&x.sub===p.sub).slice(0,14);
  const desc=(p.desc||'').split('\n').filter(Boolean);
  $('#pn').innerHTML=`<button class="x" id="cl" aria-label="Закрыть">×</button>
@@ -386,7 +423,7 @@ function openP(p){
  ${desc.length?`<h3>Описание</h3>${desc.map(x=>`<p>${esc(x)}</p>`).join('')}`:''}
  <div class="acts">${pick?'':`<button class="btn ${prog.fav[k]?'p':''}" id="fv">${prog.fav[k]?'★ В избранном':'☆ В избранное'}</button>`}${/^https:\/\//.test(p.url)?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">На сайте ↗</a>`:''}</div>
  ${pick?'':`<p class="hint">${i.t?`Обучение: ${learned(p)?'выучен':'в процессе'} · верно ${i.r}, ошибок ${i.w}`:'Ещё не встречался в обучении'}</p>`}
- ${sib.length?`<h3>Рядом на полке: ${esc(p.sub||p.cat)}</h3><div class="sib">${sib.map(x=>`<button data-k="${esc(keyOf(x))}">${img(x)}${esc(x.name)}</button>`).join('')}</div>`:''}`;
+ ${sib.length?`<h3>Рядом на полке: ${esc(where(p).split(" · ").pop())}</h3><div class="sib">${sib.map(x=>`<button data-k="${esc(keyOf(x))}">${img(x)}${esc(x.name)}</button>`).join('')}</div>`:''}`;
  $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;
  $('#cl').onclick=closeP;
  if(backTo)$('#bk').onclick=()=>openDish(backTo);
@@ -394,7 +431,7 @@ function openP(p){
  else $('#fv').onclick=()=>{if(prog.fav[k])delete prog.fav[k];else prog.fav[k]=1;save();openP(p);renderCats();renderList()};
  $('#pn').querySelectorAll('.sib button').forEach(b=>b.onclick=()=>openP(byKey[b.dataset.k]));
 }
-function closeP(){backTo=null;$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true')}
+function closeP(){backTo=null;openNow=null;$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true')}
 
 /* ---------- dishes ---------- */
 let DISHES=[],backTo=null,dg='';
@@ -426,7 +463,7 @@ function packRows(items){
  }).join('');
 }
 function openDish(d){
- backTo=null;
+ backTo=null;openNow={t:'d',x:d};
  $('#pn').innerHTML=`<button class="x" id="cl" aria-label="Закрыть">×</button>
  <p class="g" style="color:var(--olive2);font-weight:600;margin:0 0 4px">${esc(d.g)}</p><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p>
  <p class="hint">Из каталога подходит ${d.all.length} позиций. Нажмите на товар, чтобы открыть карточку.</p>
@@ -499,7 +536,7 @@ function others(p,n,f){
 }
 function makeQ(p){
  // Только один тип вопроса: фото -> что это за товар
- return{t:'photo',html:`<div class="hero">${p.image?img(p):''}</div><p class="q">Что это за товар?</p>`,opts:shuffle([p,...others(p,3,()=>1)]).map(x=>({v:x.name,ok:x===p}))};
+ return{t:'photo',html:`<div class="hero">${p.image?img(p):''}</div><p class="q">Что это за товар?</p>`,opts:shuffle([p,...others(p,3,()=>1)]).map(x=>({p:x,ok:x===p}))};
 }
 function step(){
  if(S.i>=S.items.length)return finish();
@@ -509,7 +546,7 @@ function step(){
   if(S.shown){$('#no').onclick=()=>next(p,false);$('#yes').onclick=()=>next(p,true)}else $('#show').onclick=()=>{S.shown=true;step()};
  }else{
   const Q=S.q&&S.q.p===p?S.q:(S.q=Object.assign(makeQ(p),{p,done:-1}));
-  const opt=(o,j)=>{const cls=Q.done<0?'':o.ok?' ok':j===Q.done?' bad':'';return Q.img?`<button class="opt${cls}" data-j="${j}"><img src="${esc(isrc(o.v))}" data-i="${esc(o.v)}" alt="вариант ${j+1}"></button>`:`<button class="opt${cls}" data-j="${j}">${esc(o.v)}</button>`};
+  const opt=(o,j)=>{const cls=Q.done<0?'':o.ok?' ok':j===Q.done?' bad':'';return Q.img?`<button class="opt${cls}" data-j="${j}"><img src="${esc(isrc(o.v))}" data-i="${esc(o.v)}" alt="вариант ${j+1}"></button>`:`<button class="opt${cls}" data-j="${j}">${esc(o.p?o.p.name:o.v)}</button>`};
   $('#lplay').innerHTML=head()+`<div class="card">${Q.html}<div class="${Q.img?'imgopts':'opts'}">${Q.opts.map(opt).join('')}</div>${Q.done>=0?answer(p)+`<div class="two" style="grid-template-columns:1fr"><button class="btn g" id="nx">Дальше</button></div>`:''}</div>`;
   if(Q.done<0)$('#lplay').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{Q.done=+b.dataset.j;const ok=Q.opts[Q.done].ok;mark(p,ok);if(ok)S.ok++;else S.miss.push(p);step()});
   else $('#nx').onclick=()=>{S.i++;S.q=null;step()};
