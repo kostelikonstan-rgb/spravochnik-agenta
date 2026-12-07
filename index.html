@@ -89,8 +89,12 @@ mark{background:var(--tomsoft);color:inherit;border-radius:3px}
 .tag.c{background:var(--tomsoft);font-family:Rubik,sans-serif;font-weight:600}
 .pn h3{font-size:16px;margin:18px 0 6px}
 .pn p{margin:0 0 8px}
-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0}
-dt{color:var(--mute);font-size:14px}dd{margin:0}
+/* характеристики: каждая — отдельный блок, название по центру, значение во всю ширину */
+.specs{display:grid;gap:8px}
+.spec{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;background:var(--bg)}
+.sk{text-align:center;color:var(--olive2);font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.sv{line-height:1.4}
+dd{margin:0}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .btn{border:0;border-radius:12px;padding:12px 18px;font-weight:600;min-height:46px;background:var(--soft)}
 .btn.p{background:var(--tom);color:#fff}
@@ -501,7 +505,7 @@ function openP(p){
  <h2>${esc(p.name)}</h2>
  <div class="tags"><span class="tag c">Код ${esc(p.code||'—')}</span>${p.size?`<span class="tag">${esc(p.size)}</span>`:''}${p.brand?`<span class="tag">${esc(p.brand)}</span>`:''}<span class="tag">${esc(where(p))}</span>${p.inStock?'':'<span class="tag">нет в наличии</span>'}</div>
  ${pick?`<div class="acts"><button class="btn ${selOf()[k]?'g':'p'}" id="pa" style="flex:1;min-height:54px;font-size:16px">${selOf()[k]?(qTxt(cget(pick),p)?'✓ Выбрано: '+esc(qTxt(cget(pick),p))+' — изменить':'✓ Выбрано — изменить'):'+ Добавить в мой ассортимент'}</button></div>`:''}
- ${p.specs&&p.specs.length?`<h3>Характеристики</h3><dl>${p.specs.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}
+ ${p.specs&&p.specs.length?`<h3>Характеристики</h3><div class="specs">${p.specs.map(([a,b])=>`<div class="spec"><div class="sk">${esc(a)}</div><div class="sv">${esc(b)}</div></div>`).join('')}</div>`:''}
  ${desc.length?`<h3>Описание</h3>${desc.map(x=>`<p>${esc(x)}</p>`).join('')}`:''}
  <div class="acts">${pick?'':`<button class="btn ${prog.fav[k]?'p':''}" id="fv">${prog.fav[k]?'★ В избранном':'☆ В избранное'}</button>`}${/^https:\/\//.test(p.url)?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">На сайте ↗</a>`:''}</div>
  ${pick?'':`<p class="hint">${i.t?`Обучение: ${learned(p)?'выучен':'в процессе'} · верно ${i.r}, ошибок ${i.w}`:'Ещё не встречался в обучении'}</p>`}
