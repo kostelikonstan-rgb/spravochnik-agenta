@@ -171,6 +171,29 @@ body.picking .tabs{display:none}
 .add{display:grid;place-items:center;padding:0;width:48px;height:48px;border-radius:50%;border:2px solid var(--olive2);background:var(--bg);color:var(--olive2);font-size:24px;font-weight:600;line-height:1;flex:none}
 .add[aria-pressed=true]{background:var(--olive2);color:#fff}
 .add.rm{border-color:var(--line);color:var(--mute)}
+/* окно количества: сверху экрана, чтобы клавиатура iPhone его не закрывала */
+.qd{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;padding:max(10vh,env(safe-area-inset-top)) 12px 12px}
+.qd .bd{position:absolute;inset:0;background:rgba(0,0,0,.5);touch-action:none}
+.qbox{position:relative;width:min(100%,440px);background:var(--bg);border-radius:20px;padding:18px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35);margin:0}
+.qhead{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.qhead img,.qhead .ph{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.qhead b{display:block;line-height:1.25;font-size:15px}
+.qhead .hint{font-size:13px}
+.qlab{display:block;margin:16px 0 6px;font-weight:600;font-size:14px;color:var(--mute)}
+.qstep{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center}
+.qin{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;background:var(--soft);padding:0 14px}
+.qin input{flex:1;min-width:0;width:100%;border:0;background:none;color:var(--ink);font:700 26px Rubik,sans-serif;text-align:center;padding:8px 0}
+.qin input:focus{outline:none}
+.qin:focus-within{border-color:var(--olive2)}
+.qin span{font-weight:600;color:var(--mute)}
+.qin:has(input.bad){border-color:var(--tom)}
+.qbox .two{margin-top:16px}
+#qdel{display:block;margin:8px auto 0;color:var(--tom)}
+.qn{color:var(--olive2);font-weight:700}
+.qchip{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 11px;min-height:42px;font:700 14px Rubik,sans-serif;white-space:nowrap}
+.qchip svg{color:var(--olive2)}
+.qchip.empty{font:600 13px Inter,sans-serif;color:var(--mute)}
+.prow.c3{grid-template-columns:minmax(0,1fr) auto auto}
 .add svg,.x svg,.search button svg{display:block}
 .cnew{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:16px 0}
 .cnew input{font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink)}
@@ -253,6 +276,20 @@ body.picking .tabs{display:none}
 
 <main id="v-clients" hidden><div id="cout"></div></main>
 
+<div class="qd" id="qd" hidden><div class="bd" id="qbd"></div>
+ <form class="qbox" id="qf" role="dialog" aria-modal="true" aria-labelledby="qname" autocomplete="off">
+  <div class="qhead"><span id="qimg"></span><div><b id="qname"></b><span class="hint" id="qsize"></span></div></div>
+  <label class="qlab" for="qin">Количество</label>
+  <div class="qstep">
+   <button type="button" class="add" id="qminus" aria-label="Меньше"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+   <span class="qin"><input id="qin" type="text" inputmode="decimal" enterkeyhint="done"><span id="qunit"></span></span>
+   <button type="button" class="add" id="qplus" aria-label="Больше"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="two"><button type="button" class="btn" id="qcancel">Отмена</button><button class="btn g" id="qok">Добавить</button></div>
+  <button type="button" class="lnk" id="qdel" hidden>Убрать из ассортимента</button>
+ </form>
+</div>
+
 <div class="sheet" id="sheet" aria-hidden="true"><div class="bd" id="bd"></div><div class="pn" id="pn" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -296,9 +333,10 @@ $('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElemen
 // Язык переключается без перезагрузки: вкладка, прокрутка, открытая карточка и тест остаются на месте.
 let RO=(()=>{try{return localStorage.getItem('cr-lang')==='ro'}catch(e){return false}})();
 const TR={"Ассортимент":"Asortiment","загрузка каталога…":"se încarcă catalogul…","Справочник":"Catalog","Блюда":"Feluri","Обучение":"Învățare","Клиенты":"Clienți","Название, код или часть слова":"Denumire, cod sau parte din cuvânt","Поиск":"Căutare","Очистить":"Șterge","Загружаю товары…":"Se încarcă produsele…","Товар считается выученным, когда вы узнали его 3 раза подряд с перерывами.":"Un produs e considerat învățat după ce l-ați recunoscut de 3 ori la rând, cu pauze.","Карточки":"Cartonașe","Фото → вспомнить название и фасовку":"Foto → amintiți-vă denumirea și ambalajul","Тест":"Test","10 вопросов: по фото выбрать, что это за товар":"10 întrebări: după foto alegeți ce produs este","Работа над ошибками":"Lucru pe greșeli","Товары, которые вы путаете":"Produsele pe care le confundați","Что учим":"Ce învățăm","Прогресс сохраняется в этом браузере.":"Progresul se salvează în acest browser.","Прогресс сохраняется в вашем аккаунте: одинаковый на телефоне и компьютере.":"Progresul se salvează în contul dvs.: același pe telefon și calculator.","Прогресс сохраняется только в этом браузере.":"Progresul se salvează doar în acest browser.","Сбросить прогресс":"Resetează progresul","Точно сбросить? Нажмите ещё раз":"Sigur resetați? Apăsați încă o dată","Подбор для":"Selecție pentru","Выбрано:":"Selectate:","Готово":"Gata","Все":"Toate","✓ Выбрано":"✓ Selectate","★ Избранное":"★ Favorite","Свернуть все":"Restrânge tot","Развернуть все":"Extinde tot","Ничего не найдено. Попробуйте часть слова или код.":"Nu s-a găsit nimic. Încercați o parte din cuvânt sau codul.","Отмечайте нужные товары звёздочкой в карточке товара.":"Marcați produsele necesare cu steluța din fișa produsului.","Пока ничего не выбрано. Нажимайте «+» у нужных товаров.":"Încă nu ați ales nimic. Apăsați „+” la produsele dorite.","нет фото":"fără foto","Закрыть":"Închide","нет в наличии":"nu este în stoc","Характеристики":"Caracteristici","Описание":"Descriere","★ В избранном":"★ În favorite","☆ В избранное":"☆ La favorite","На сайте ↗":"Pe site ↗","+ Добавить в мой ассортимент":"+ Adaugă în asortimentul meu","✓ Выбрано — нажмите, чтобы убрать":"✓ Selectat — apăsați pentru a scoate","Ещё не встречался в обучении":"Încă nu a apărut la învățare","Увидели блюдо в меню ресторана — откройте его и посмотрите, что из каталога ему подходит.":"Ați văzut un fel în meniul restaurantului — deschideți-l și vedeți ce din catalog i se potrivește.","Такого блюда нет в списке. Попробуйте поиск по товару во вкладке «Справочник».":"Acest fel nu este în listă. Încercați căutarea produsului în fila „Catalog”.","готовое решение":"soluție gata","В каталоге сейчас нет.":"Momentan nu este în catalog.","Блюдо из меню: карбонара, пепперони…":"Fel din meniu: carbonara, pepperoni…","В выбранных разделах всё повторено — загляните завтра":"În secțiunile alese totul e repetat — reveniți mâine","Ошибок пока нет":"Încă nu sunt greșeli","Выберите хотя бы один раздел":"Alegeți cel puțin o secțiune","Ошибок нет — отлично!":"Nicio greșeală — excelent!","← Выйти":"← Ieșire","Что это за товар?":"Ce produs este acesta?","Не вспомнил":"Nu mi-am amintit","Вспомнил":"Mi-am amintit","Что это?":"Ce este?","Назовите про себя название и фасовку":"Spuneți în gând denumirea și ambalajul","Показать ответ":"Arată răspunsul","Дальше":"Mai departe","Без единой ошибки!":"Fără nicio greșeală!","Хороший результат":"Rezultat bun","Есть что повторить":"Mai e de repetat","Стоит повторить":"De repetat","К разделам":"La secțiuni","Ещё раунд":"Încă o rundă","Новый клиент, например Pablo Restobar":"Client nou, de ex. Pablo Restobar","Название клиента":"Denumirea clientului","Добавить":"Adaugă","Клиентов пока нет. Добавьте ресторан или магазин — потом дайте клиенту телефон, и он сам отметит нужные позиции из справочника.":"Încă nu aveți clienți. Adăugați un restaurant sau un magazin — apoi dați telefonul clientului, iar el va marca singur pozițiile dorite din catalog.","← Все клиенты":"← Toți clienții","Добавить ещё позиции":"Adaugă încă poziții","Подобрать позиции":"Alege pozițiile","Отправить список":"Trimite lista","Переименовать":"Redenumește","Удалить":"Șterge","Точно удалить? Нажмите ещё раз":"Sigur ștergeți? Apăsați încă o dată","Нажмите «Подобрать позиции» и дайте телефон клиенту: он листает справочник и нажимает «+» у нужных товаров.":"Apăsați „Alege pozițiile” și dați telefonul clientului: el răsfoiește catalogul și apasă „+” la produsele dorite.","Сохранить":"Salvează","Список скопирован — вставьте его в сообщение.":"Lista a fost copiată — lipiți-o în mesaj.","Не получилось скопировать автоматически.":"Nu s-a putut copia automat.","Убрать из ассортимента клиента":"Scoate din asortimentul clientului","Добавить в ассортимент":"Adaugă în asortiment","Убрать из ассортимента":"Scoate din asortiment","в избранном":"în favorite","выучено":"învățat","Не удалось загрузить каталог. Обновите страницу.":"Catalogul nu s-a putut încărca. Reîmprospătați pagina."};
-Object.assign(TR,{"Экспорт в блокнот":"Export în notițe","Поделиться":"Distribuie","Скопировать текст":"Copiază textul","Скачать файл":"Descarcă fișierul","Текст скопирован — вставьте его в «Заметки» или в сообщение.":"Textul a fost copiat — lipiți-l în Notițe sau într-un mesaj.","Текст выделен — нажмите «Скопировать».":"Textul e selectat — apăsați „Copiază”.","Экспорт в блокнот (.txt)":"Export în fișier text (.txt)","Не получилось сохранить файл.":"Nu s-a putut salva fișierul.","Тема":"Temă","Светлая тема":"Temă luminoasă","Тёмная тема":"Temă întunecată"});
+Object.assign(TR,{"Количество":"Cantitate","Отмена":"Anulează","Меньше":"Mai puțin","Больше":"Mai mult","Кол-во":"Cant.","Изменить количество":"Modifică cantitatea","✓ Выбрано — изменить":"✓ Selectat — modifică","Сохранить":"Salvează","Добавить":"Adaugă","Убрать из ассортимента":"Elimină din asortiment","Добавить в ассортимент":"Adaugă în asortiment","Экспорт в блокнот":"Export în notițe","Поделиться":"Distribuie","Скопировать текст":"Copiază textul","Скачать файл":"Descarcă fișierul","Текст скопирован — вставьте его в «Заметки» или в сообщение.":"Textul a fost copiat — lipiți-l în Notițe sau într-un mesaj.","Текст выделен — нажмите «Скопировать».":"Textul e selectat — apăsați „Copiază”.","Экспорт в блокнот (.txt)":"Export în fișier text (.txt)","Не получилось сохранить файл.":"Nu s-a putut salva fișierul.","Тема":"Temă","Светлая тема":"Temă luminoasă","Тёмная тема":"Temă întunecată"});
 const pw=n=>n==1?'poziție':'poziții';
 const TRP=[
+ [/^✓ Выбрано: (.+) — изменить$/,'✓ Selectat: $1 — modifică'],
  [/^(\d+) товаров · ([\d./]+)(.*)$/,(m,a,b,c)=>a+' produse · '+b+c.replace('✓ офлайн','✓ offline')],
  [/^Найдено: (\d+)$/,'Găsite: $1'],[/^Код (.+)$/,'Cod $1'],
  [/^Обучение: (выучен|в процессе) · верно (\d+), ошибок (\d+)$/,(m,a,b,c)=>'Învățare: '+(a==='выучен'?'învățat':'în proces')+' · corect '+b+', greșeli '+c],
@@ -448,7 +486,7 @@ function renderList(){
  const groups={};for(const p of L){const g=words.length||st.fav?'':gkey(p);(groups[g]=groups[g]||[]).push(p)}
  const gk=Object.keys(groups).filter(Boolean),allShut=gk.length&&gk.every(g=>shut.has(g));
  $('#fold').hidden=gk.length<2;$('#fold').textContent=allShut?'Развернуть все':'Свернуть все';$('#fold').dataset.all=allShut?'1':'';
- $('#out').innerHTML=Object.entries(groups).map(([g,ps])=>`<section class="group">${g?`<h2><button class="tog" data-g="${esc(g)}" aria-expanded="${!shut.has(g)}"><span class="ar">▾</span><span>${esc(where(ps[0]))}</span><span class="cn">${ps.length}</span></button></h2>`:''}<div class="list"${g&&shut.has(g)?' hidden':''}>${ps.map(p=>pick?`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta">${p.size?`<span>${esc(p.size)}</span>`:''}${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span><span></span></button>${addBtn(p)}</div>`:`<button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta"><span class="code">${hl(p.code||'—',words)}</span>${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span>${prog.fav[keyOf(p)]?'<span class="star" aria-label="в избранном">★</span>':learned(p)?'<span class="star" style="color:var(--ok)" aria-label="выучено">✓</span>':''}</button>`).join('')}</div></section>`).join('');
+ $('#out').innerHTML=Object.entries(groups).map(([g,ps])=>`<section class="group">${g?`<h2><button class="tog" data-g="${esc(g)}" aria-expanded="${!shut.has(g)}"><span class="ar">▾</span><span>${esc(where(ps[0]))}</span><span class="cn">${ps.length}</span></button></h2>`:''}<div class="list"${g&&shut.has(g)?' hidden':''}>${ps.map(p=>pick?`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta">${selOf()[keyOf(p)]&&qTxt(cget(pick),p)?`<span class="qn">${esc(qTxt(cget(pick),p))}</span>`:''}${p.size?`<span>${esc(p.size)}</span>`:''}${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span><span></span></button>${addBtn(p)}</div>`:`<button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${hl(p.name,words)}</b><span class="meta"><span class="code">${hl(p.code||'—',words)}</span>${words.length?`<span>${esc(p.cat)}</span>`:''}</span></span>${prog.fav[keyOf(p)]?'<span class="star" aria-label="в избранном">★</span>':learned(p)?'<span class="star" style="color:var(--ok)" aria-label="выучено">✓</span>':''}</button>`).join('')}</div></section>`).join('');
 }
 let openNow=null;
 function openP(p){
@@ -460,7 +498,7 @@ function openP(p){
  <div class="hero">${p.image?img(p):'<span class="hint">нет фото</span>'}</div>
  <h2>${esc(p.name)}</h2>
  <div class="tags"><span class="tag c">Код ${esc(p.code||'—')}</span>${p.size?`<span class="tag">${esc(p.size)}</span>`:''}${p.brand?`<span class="tag">${esc(p.brand)}</span>`:''}<span class="tag">${esc(where(p))}</span>${p.inStock?'':'<span class="tag">нет в наличии</span>'}</div>
- ${pick?`<div class="acts"><button class="btn ${selOf()[k]?'g':'p'}" id="pa" style="flex:1;min-height:54px;font-size:16px">${selOf()[k]?'✓ Выбрано — нажмите, чтобы убрать':'+ Добавить в мой ассортимент'}</button></div>`:''}
+ ${pick?`<div class="acts"><button class="btn ${selOf()[k]?'g':'p'}" id="pa" style="flex:1;min-height:54px;font-size:16px">${selOf()[k]?(qTxt(cget(pick),p)?'✓ Выбрано: '+esc(qTxt(cget(pick),p))+' — изменить':'✓ Выбрано — изменить'):'+ Добавить в мой ассортимент'}</button></div>`:''}
  ${p.specs&&p.specs.length?`<h3>Характеристики</h3><dl>${p.specs.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}
  ${desc.length?`<h3>Описание</h3>${desc.map(x=>`<p>${esc(x)}</p>`).join('')}`:''}
  <div class="acts">${pick?'':`<button class="btn ${prog.fav[k]?'p':''}" id="fv">${prog.fav[k]?'★ В избранном':'☆ В избранное'}</button>`}${/^https:\/\//.test(p.url)?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">На сайте ↗</a>`:''}</div>
@@ -469,7 +507,7 @@ function openP(p){
  $('#sheet').classList.add('open');lockScroll();$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;
  $('#cl').onclick=closeP;
  if(backTo)$('#bk').onclick=()=>openDish(backTo);
- if(pick)$('#pa').onclick=()=>{toggleSel(p);openP(p)};
+ if(pick)$('#pa').onclick=()=>openQty(cget(pick),p,()=>openP(p));
  else $('#fv').onclick=()=>{if(prog.fav[k])delete prog.fav[k];else prog.fav[k]=1;save();openP(p);renderCats();renderList()};
  $('#pn').querySelectorAll('.sib button').forEach(b=>b.onclick=()=>openP(byKey[b.dataset.k]));
 }
@@ -522,8 +560,8 @@ function openDish(d){
 $('#dgroups').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;dg=b.dataset.g;renderDishes()};
 $('#dout').onclick=e=>{const b=e.target.closest('.dish');if(b)openDish(DISHES.find(d=>d.id==b.dataset.d))};
 $('#bd').onclick=closeP;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
-$('#out').onclick=e=>{const a=e.target.closest('.add');if(a){toggleSel(byKey[a.dataset.a]);return}const t=e.target.closest('.tog');if(t){const g=t.dataset.g;if(shut.has(g))shut.delete(g);else shut.add(g);saveShut();const open=!shut.has(g);t.setAttribute('aria-expanded',open);t.closest('.group').querySelector('.list').hidden=!open;return}const b=e.target.closest('.row');if(b)openP(byKey[b.dataset.k])};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(qd)closeQty();else closeP()}});
+$('#out').onclick=e=>{const a=e.target.closest('.add');if(a){openQty(cget(pick),byKey[a.dataset.a]);return}const t=e.target.closest('.tog');if(t){const g=t.dataset.g;if(shut.has(g))shut.delete(g);else shut.add(g);saveShut();const open=!shut.has(g);t.setAttribute('aria-expanded',open);t.closest('.group').querySelector('.list').hidden=!open;return}const b=e.target.closest('.row');if(b)openP(byKey[b.dataset.k])};
 $('#fold').onclick=()=>{const gs=[...$('#out').querySelectorAll('.tog')].map(t=>t.dataset.g);if($('#fold').dataset.all)gs.forEach(g=>shut.delete(g));else gs.forEach(g=>shut.add(g));saveShut();renderList()};
 $('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.f){st.fav=!st.fav}else{st.fav=false;st.cat=b.dataset.c}st.sub='';renderCats();renderList();window.scrollTo(0,0)};
 $('#subs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.sub=b.dataset.s;renderCats();renderList()};
@@ -615,14 +653,45 @@ const selOf=()=>(cget(pick)||{items:{}}).items;
 const cItems=c=>P.filter(p=>c.items[keyOf(p)]);
 const fmtD=t=>t?new Date(t).toLocaleDateString('ru-RU'):'';
 const posW=n=>n%10===1&&n%100!==11?'позиция':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'позиции':'позиций';
-function addBtn(p){const on=!!selOf()[keyOf(p)];return `<button class="add" data-a="${esc(keyOf(p))}" aria-pressed="${on}" aria-label="${on?'Убрать из ассортимента':'Добавить в ассортимент'}">${on?ICK:IPL}</button>`}
-function toggleSel(p){
- const c=cget(pick);if(!c||!p)return;const k=keyOf(p);
- if(c.items[k])delete c.items[k];else c.items[k]=Date.now();
- c.t=Date.now();save();
- document.querySelectorAll('.add[data-a="'+CSS.escape(k)+'"]').forEach(b=>{const on=!!c.items[k];b.setAttribute('aria-pressed',on);b.innerHTML=on?ICK:IPL});
- pickUI();renderCats();if(st.fav)renderList();
+function addBtn(p){const on=!!selOf()[keyOf(p)];return `<button class="add" data-a="${esc(keyOf(p))}" aria-pressed="${on}" aria-label="${on?'Изменить количество':'Добавить в ассортимент'}">${on?ICK:IPL}</button>`}
+/* ---- количество у позиции клиента: c.q[ключ товара] = число (шт или кг для товаров на вес) ---- */
+const byWeight=p=>/на вес/.test((p._ru&&p._ru.size)||p.size||'');
+const unitOf=p=>byWeight(p)?(RO?'kg':'кг'):(RO?'buc':'шт');
+const fmtN=n=>String(Math.round(n*1000)/1000).replace('.',',');
+const qOf=(c,p)=>c&&c.q&&c.q[keyOf(p)]!=null?c.q[keyOf(p)]:null;
+const qTxt=(c,p)=>{const n=qOf(c,p);return n==null?'':fmtN(n)+' '+unitOf(p)};
+let qd=null;   // открытое окно количества: {c, p, after, locked}
+function openQty(c,p,after){
+ if(!c||!p)return;const k=keyOf(p),on=!!c.items[k],w=byWeight(p);
+ qd={c,p,after,locked:lockY===null};lockScroll();
+ $('#qimg').innerHTML=img(p);$('#qname').textContent=p.name;$('#qsize').textContent=p.size||'';
+ $('#qunit').textContent=unitOf(p);
+ const n=qOf(c,p);$('#qin').value=fmtN(n!=null?n:1);$('#qin').classList.remove('bad');
+ $('#qok').textContent=on?'Сохранить':'Добавить';$('#qdel').hidden=!on;
+ $('#qd').hidden=false;
+ const i=$('#qin');i.focus();i.select();
+ $('#qminus').onclick=()=>{const v=parseFloat(i.value.replace(',','.'))||0,s=w?.5:1;i.value=fmtN(Math.max(s,v-s));i.classList.remove('bad')};
+ $('#qplus').onclick=()=>{const v=parseFloat(i.value.replace(',','.'))||0,s=w?.5:1;i.value=fmtN(v+s);i.classList.remove('bad')};
 }
+function closeQty(){if(!qd)return;$('#qd').hidden=true;if(qd.locked&&!$('#sheet').classList.contains('open'))unlockScroll();qd=null}
+function qtyDone(){
+ const {c,p,after}=qd,k=keyOf(p);closeQty();
+ c.t=Date.now();save();
+ if(pick){
+  document.querySelectorAll('.add[data-a="'+CSS.escape(k)+'"]').forEach(b=>{const on=!!c.items[k];b.setAttribute('aria-pressed',on);b.innerHTML=on?ICK:IPL});
+  pickUI();renderCats();renderList();
+ }
+ if(route.cur==='clients')renderClients();
+ if(after)after();
+}
+$('#qf').onsubmit=e=>{
+ e.preventDefault();if(!qd)return;
+ const n=parseFloat($('#qin').value.replace(',','.'));
+ if(!(n>0)){$('#qin').classList.add('bad');$('#qin').focus();return}
+ const {c,p}=qd,k=keyOf(p);c.items[k]=c.items[k]||Date.now();c.q=c.q||{};c.q[k]=n;qtyDone();
+};
+$('#qdel').onclick=()=>{if(!qd)return;const {c,p}=qd,k=keyOf(p);delete c.items[k];if(c.q)delete c.q[k];qtyDone()};
+$('#qcancel').onclick=closeQty;$('#qbd').onclick=closeQty;
 function pickUI(){
  const c=cget(pick);if(pick&&!c){pick=null;try{localStorage.removeItem('cr-pick')}catch(e){}}
  document.body.classList.toggle('picking',!!pick);$('#pickbar').hidden=!pick;
@@ -645,7 +714,7 @@ function renderClients(){
  <div class="acts"><button class="btn g big" id="cpick">${items.length?'Добавить ещё позиции':'Подобрать позиции'}</button></div>
  <div class="cgrid">${items.length?'<button class="cbtn" id="cshare"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Отправить список</span></button><button class="cbtn" id="cexp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg><span>Экспорт в блокнот</span></button>':''}<button class="cbtn" id="cren"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span>Переименовать</span></button><button class="cbtn del" id="cdel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg><span>Удалить</span></button></div>
  <p class="note" id="cmsg">${items.length?'':'Нажмите «Подобрать позиции» и дайте телефон клиенту: он листает справочник и нажимает «+» у нужных товаров.'}</p></div>
- ${Object.entries(groups).map(([g,ps])=>`<section class="group"><h2>${esc(g)} <span class="cn" style="font:500 13px Inter,sans-serif;color:var(--mute)">${ps.length}</span></h2><div class="list">${ps.map(p=>`<div class="prow"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${esc(p.name)}</b><span class="meta"><span class="code">${esc(p.code||'—')}</span>${p.size?`<span>${esc(p.size)}</span>`:''}</span></span><span></span></button><button class="add rm" data-rm="${esc(keyOf(p))}" aria-label="Убрать из ассортимента клиента">${IX}</button></div>`).join('')}</div></section>`).join('')}`;
+ ${Object.entries(groups).map(([g,ps])=>`<section class="group"><h2>${esc(g)} <span class="cn" style="font:500 13px Inter,sans-serif;color:var(--mute)">${ps.length}</span></h2><div class="list">${ps.map(p=>`<div class="prow c3"><button class="row" data-k="${esc(keyOf(p))}">${img(p)}<span><b>${esc(p.name)}</b><span class="meta"><span class="code">${esc(p.code||'—')}</span>${p.size?`<span>${esc(p.size)}</span>`:''}</span></span><span></span></button><button class="qchip${qTxt(c,p)?'':' empty'}" data-qe="${esc(keyOf(p))}" aria-label="Изменить количество">${qTxt(c,p)?esc(qTxt(c,p)):'Кол-во'} <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="add rm" data-rm="${esc(keyOf(p))}" aria-label="Убрать из ассортимента клиента">${IX}</button></div>`).join('')}</div></section>`).join('')}`;
  $('#cback').onclick=()=>{curClient=null;renderClients();window.scrollTo(0,0)};
  $('#cpick').onclick=()=>startPick(curClient);
  $('#cren').onclick=()=>{
@@ -655,7 +724,7 @@ function renderClients(){
  };
  $('#cdel').onclick=()=>{const b=$('#cdel'),t=b.querySelector('span');if(b.dataset.sure){prog.clients[curClient]={del:1,t:Date.now()};save();curClient=null;renderClients()}else{b.dataset.sure=1;b.classList.add('sure');t.textContent='Точно удалить? Нажмите ещё раз';setTimeout(()=>{if(b.isConnected){t.textContent='Удалить';b.classList.remove('sure');delete b.dataset.sure}},4000)}};
  if($('#cshare'))$('#cshare').onclick=async()=>{
-  const txt=c.name+' — '+items.length+' '+(RO?pw(items.length):posW(items.length))+':\n'+items.map(p=>'• '+p.name+(p.code?(RO?' — cod ':' — код ')+p.code:'')).join('\n');
+  const txt=c.name+' — '+items.length+' '+(RO?pw(items.length):posW(items.length))+':\n'+items.map(p=>'• '+p.name+(qTxt(c,p)?' — '+qTxt(c,p):'')+(p.code?(RO?' — cod ':' — код ')+p.code:'')).join('\n');
   try{if(navigator.share){await navigator.share({title:c.name,text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);$('#cmsg').textContent='Список скопирован — вставьте его в сообщение.'}catch(e){$('#cmsg').textContent='Не получилось скопировать автоматически.'}
  };
@@ -663,7 +732,7 @@ function renderClients(){
  if($('#cexp'))$('#cexp').onclick=async()=>{
   const L=RO?{code:'cod',date:'Data',pos:pw(items.length),title:'Asortimentul clientului'}:{code:'код',date:'Дата',pos:posW(items.length),title:'Ассортимент клиента'};
   const lines=[L.title+': '+c.name,L.date+': '+new Date().toLocaleDateString('ru-RU')+' · '+items.length+' '+L.pos,''];
-  for(const[g,ps]of Object.entries(groups)){lines.push(g.toUpperCase());ps.forEach((p,i)=>lines.push((i+1)+'. '+p.name+(p.size&&!p.name.includes(p.size)?' — '+p.size:'')+(p.code?' — '+L.code+' '+p.code:'')));lines.push('')}
+  for(const[g,ps]of Object.entries(groups)){lines.push(g.toUpperCase());ps.forEach((p,i)=>lines.push((i+1)+'. '+p.name+(p.size&&!p.name.includes(p.size)?' — '+p.size:'')+(qTxt(c,p)?' — '+qTxt(c,p):'')+(p.code?' — '+L.code+' '+p.code:'')));lines.push('')}
   const name=(c.name.replace(/[\\/:*?"<>|]+/g,' ').trim()||'client')+'.txt';
   const text='﻿'+lines.join('\r\n'),file=new File([text],name,{type:'text/plain'});
   // Версия в Claude: файл отдаётся через разрешение downloads (обычное скачивание там запрещено)
@@ -673,7 +742,8 @@ function renderClients(){
   showTxt(name,text.slice(1),file);   // «Поделиться» недоступно — показываем файл в приложении
  };
  $('#cout').querySelectorAll('.prow .row').forEach(b=>b.onclick=()=>openP(byKey[b.dataset.k]));
- $('#cout').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{delete c.items[b.dataset.rm];c.t=Date.now();save();renderClients()});
+ $('#cout').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{delete c.items[b.dataset.rm];if(c.q)delete c.q[b.dataset.rm];c.t=Date.now();save();renderClients()});
+ $('#cout').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>openQty(c,byKey[b.dataset.qe]));
 }
 
 // Файл в карточке: текст + «Поделиться» / «Скопировать» / «Скачать»
